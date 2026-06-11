@@ -1,0 +1,65 @@
+@prefix : <http://example.org/music/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Classes
+:Artist rdf:type rdfs:Class .
+:Album rdf:type rdfs:Class .
+:Song rdf:type rdfs:Class .
+:RockArtist rdf:type rdfs:Class ;
+    rdfs:subClassOf :Artist .
+
+# Properties
+:createdBy rdf:type rdf:Property .
+:belongsTo rdf:type rdf:Property .
+:releaseYear rdf:type rdf:Property .
+
+# Artists
+:Adele rdf:type :Artist ;
+    skos:prefLabel "Adele" .
+
+:LinkinPark rdf:type :Artist ;
+    skos:prefLabel "Linkin Park" .
+
+:Queen rdf:type :RockArtist ;
+    skos:prefLabel "Queen" ;
+    skos:altLabel "Queen Band" .
+
+:Nirvana rdf:type :RockArtist ;
+    skos:prefLabel "Nirvana" .
+
+# Albums
+:Album21 rdf:type :Album ;
+    skos:prefLabel "21" ;
+    :createdBy :Adele ;
+    :releaseYear "2011" .
+
+:HybridTheory rdf:type :Album ;
+    skos:prefLabel "Hybrid Theory" ;
+    :createdBy :LinkinPark .
+
+:GreatestHits rdf:type :Album ;
+    skos:prefLabel "Greatest Hits" ;
+    :createdBy :Queen .
+
+# Songs
+:RollingInTheDeep rdf:type :Song ;
+    skos:prefLabel "Rolling in the Deep" ;
+    :belongsTo :Album21 .
+
+:SomeoneLikeYou rdf:type :Song ;
+    skos:prefLabel "Someone Like You" ;
+    :belongsTo :Album21 .
+
+:Numb rdf:type :Song ;
+    skos:prefLabel "Numb" ;
+    :belongsTo :HybridTheory .
+
+:InTheEnd rdf:type :Song ;
+    skos:prefLabel "In the End" ;
+    :belongsTo :HybridTheory .
+
+:BohemianRhapsody rdf:type :Song ;
+    skos:prefLabel "Bohemian Rhapsody" ;
+    :belongsTo :GreatestHits .
